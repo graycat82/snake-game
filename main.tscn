@@ -83,16 +83,16 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -160.0
+offset_top = -320.0
 grow_horizontal = 2
 grow_vertical = 0
 
 [node name="RightButton" type="TextureButton" parent="UI/UIControl/TouchControl" unique_id=1137409659]
 layout_mode = 0
-offset_left = 450.0
+offset_left = 520.0
 offset_top = 70.0
-offset_right = 530.0
-offset_bottom = 130.0
+offset_right = 680.0
+offset_bottom = 190.0
 rotation = 1.5707964
 texture_normal = ExtResource("3_7mycd")
 texture_pressed = ExtResource("4_272bh")
@@ -101,10 +101,10 @@ stretch_mode = 5
 
 [node name="LeftButton" type="TextureButton" parent="UI/UIControl/TouchControl" unique_id=614092452]
 layout_mode = 0
-offset_left = 190.0
-offset_top = 150.0
-offset_right = 270.0
-offset_bottom = 210.0
+offset_left = 112.0
+offset_top = 232.0
+offset_right = 272.0
+offset_bottom = 352.0
 rotation = 4.712389
 texture_normal = ExtResource("3_7mycd")
 texture_pressed = ExtResource("4_272bh")
@@ -113,10 +113,10 @@ stretch_mode = 5
 
 [node name="DownButton" type="TextureButton" parent="UI/UIControl/TouchControl" unique_id=118112603]
 layout_mode = 0
-offset_left = 280.0
-offset_top = 80.0
-offset_right = 360.0
-offset_bottom = 140.0
+offset_left = 240.0
+offset_top = 160.0
+offset_right = 400.0
+offset_bottom = 280.0
 texture_normal = ExtResource("3_7mycd")
 texture_pressed = ExtResource("4_272bh")
 ignore_texture_size = true
@@ -125,10 +125,10 @@ flip_v = true
 
 [node name="UpButton" type="TextureButton" parent="UI/UIControl/TouchControl" unique_id=96536188]
 layout_mode = 0
-offset_left = 280.0
+offset_left = 240.0
 offset_top = 10.0
-offset_right = 360.0
-offset_bottom = 74.0
+offset_right = 400.0
+offset_bottom = 130.0
 texture_normal = ExtResource("3_7mycd")
 texture_pressed = ExtResource("4_272bh")
 ignore_texture_size = true
