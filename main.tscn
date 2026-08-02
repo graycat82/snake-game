@@ -1,0 +1,153 @@
+[gd_scene format=3 uid="uid://cybg413dhj0v0"]
+
+[ext_resource type="Script" uid="uid://clcymtyowv0mi" path="res://Scripts/main.gd" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://dpoagrwo48cju" path="res://Scripts/game_board.gd" id="2_h2yge"]
+[ext_resource type="Texture2D" uid="uid://cd6oiamrk87e5" path="res://assert/ui/arrow_up.svg" id="3_7mycd"]
+[ext_resource type="Script" uid="uid://d04ndsinhmfy" path="res://Scripts/snake.gd" id="3_h2yge"]
+[ext_resource type="Script" uid="uid://drj5y4sd6qr8b" path="res://Scripts/game_controller.gd" id="4_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://vaac6ok7mn04" path="res://assert/ui/arrow_up_pressed.svg" id="4_272bh"]
+[ext_resource type="Script" uid="uid://3mxp20aegpyg" path="res://Scripts/food.gd" id="5_lquwl"]
+
+[node name="Main" type="Node2D" unique_id=634712425]
+script = ExtResource("1_0xm2m")
+
+[node name="GameController" type="Node2D" parent="." unique_id=92103311 node_paths=PackedStringArray("snake", "food", "move_timer", "game_over_label", "score_label", "restart_button")]
+script = ExtResource("4_1bvp3")
+snake = NodePath("../GameArea/Snake")
+food = NodePath("../GameArea/Food")
+move_timer = NodePath("Timer")
+game_over_label = NodePath("../UI/UIControl/GameOverLabel")
+score_label = NodePath("../UI/UIControl/ScoreLabel")
+restart_button = NodePath("../UI/UIControl/RestartButton")
+
+[node name="Timer" type="Timer" parent="GameController" unique_id=852968622]
+wait_time = 0.1
+autostart = true
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1240336421]
+
+[node name="UIControl" type="Control" parent="UI" unique_id=425212506]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GameOverLabel" type="Label" parent="UI/UIControl" unique_id=1843207056]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -138.0
+offset_top = -33.5
+offset_right = 138.0
+offset_bottom = 33.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 48
+text = "GAME OVER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="UI/UIControl" unique_id=2014029689]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 24
+text = "Score: 0"
+
+[node name="RestartButton" type="Button" parent="UI/UIControl" unique_id=876398199]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -104.0
+offset_top = 48.0
+offset_right = 104.0
+offset_bottom = 123.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 48
+text = "RESTART"
+
+[node name="TouchControl" type="Control" parent="UI/UIControl" unique_id=1342486799]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -160.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="RightButton" type="TextureButton" parent="UI/UIControl/TouchControl" unique_id=1137409659]
+layout_mode = 0
+offset_left = 450.0
+offset_top = 70.0
+offset_right = 530.0
+offset_bottom = 130.0
+rotation = 1.5707964
+texture_normal = ExtResource("3_7mycd")
+texture_pressed = ExtResource("4_272bh")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="LeftButton" type="TextureButton" parent="UI/UIControl/TouchControl" unique_id=614092452]
+layout_mode = 0
+offset_left = 190.0
+offset_top = 150.0
+offset_right = 270.0
+offset_bottom = 210.0
+rotation = 4.712389
+texture_normal = ExtResource("3_7mycd")
+texture_pressed = ExtResource("4_272bh")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="DownButton" type="TextureButton" parent="UI/UIControl/TouchControl" unique_id=118112603]
+layout_mode = 0
+offset_left = 280.0
+offset_top = 80.0
+offset_right = 360.0
+offset_bottom = 140.0
+texture_normal = ExtResource("3_7mycd")
+texture_pressed = ExtResource("4_272bh")
+ignore_texture_size = true
+stretch_mode = 5
+flip_v = true
+
+[node name="UpButton" type="TextureButton" parent="UI/UIControl/TouchControl" unique_id=96536188]
+layout_mode = 0
+offset_left = 280.0
+offset_top = 10.0
+offset_right = 360.0
+offset_bottom = 74.0
+texture_normal = ExtResource("3_7mycd")
+texture_pressed = ExtResource("4_272bh")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="GameArea" type="Node2D" parent="." unique_id=1570416321]
+
+[node name="GameBoard" type="Node2D" parent="GameArea" unique_id=2018182346]
+script = ExtResource("2_h2yge")
+
+[node name="Food" type="Node2D" parent="GameArea" unique_id=1188997185]
+script = ExtResource("5_lquwl")
+
+[node name="Snake" type="Node2D" parent="GameArea" unique_id=1849986532]
+script = ExtResource("3_h2yge")
+
+[connection signal="timeout" from="GameController/Timer" to="GameController" method="_on_timer_timeout"]
+[connection signal="pressed" from="UI/UIControl/RestartButton" to="GameController" method="_on_restart_button_pressed"]
+[connection signal="pressed" from="UI/UIControl/TouchControl/RightButton" to="GameController" method="_on_right_button_pressed"]
+[connection signal="pressed" from="UI/UIControl/TouchControl/LeftButton" to="GameController" method="_on_left_button_pressed"]
+[connection signal="pressed" from="UI/UIControl/TouchControl/DownButton" to="GameController" method="_on_down_button_pressed"]
+[connection signal="pressed" from="UI/UIControl/TouchControl/UpButton" to="GameController" method="_on_up_button_pressed"]
