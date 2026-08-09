@@ -147,7 +147,7 @@ script = ExtResource("3_h2yge")
 
 [connection signal="timeout" from="GameController/Timer" to="GameController" method="_on_timer_timeout"]
 [connection signal="pressed" from="UI/UIControl/RestartButton" to="GameController" method="_on_restart_button_pressed"]
-[connection signal="pressed" from="UI/UIControl/TouchControl/RightButton" to="GameController" method="_on_right_button_pressed"]
-[connection signal="pressed" from="UI/UIControl/TouchControl/LeftButton" to="GameController" method="_on_left_button_pressed"]
-[connection signal="pressed" from="UI/UIControl/TouchControl/DownButton" to="GameController" method="_on_down_button_pressed"]
-[connection signal="pressed" from="UI/UIControl/TouchControl/UpButton" to="GameController" method="_on_up_button_pressed"]
+[connection signal="button_down" from="UI/UIControl/TouchControl/RightButton" to="GameController" method="_on_right_button_button_down"]
+[connection signal="button_down" from="UI/UIControl/TouchControl/LeftButton" to="GameController" method="_on_left_button_button_down"]
+[connection signal="button_down" from="UI/UIControl/TouchControl/DownButton" to="GameController" method="_on_down_button_button_down"]
+[connection signal="button_down" from="UI/UIControl/TouchControl/UpButton" to="GameController" method="_on_up_button_button_down"]

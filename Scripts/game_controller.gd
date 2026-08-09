@@ -54,18 +54,16 @@ func update_score_label() -> void:
 func _on_restart_button_pressed() -> void:
 	get_tree().reload_current_scene()
 
-
-func _on_up_button_pressed() -> void:
+func _on_up_button_button_down() -> void:
 	snake.request_direction(Constants.Direction.UP)
 
 
-func _on_down_button_pressed() -> void:
+func _on_down_button_button_down() -> void:
 	snake.request_direction(Constants.Direction.DOWN)
 
 
-func _on_left_button_pressed() -> void:
+func _on_left_button_button_down() -> void:
 	snake.request_direction(Constants.Direction.LEFT)
 
-
-func _on_right_button_pressed() -> void:
+func _on_right_button_button_down() -> void:
 	snake.request_direction(Constants.Direction.RIGHT)
